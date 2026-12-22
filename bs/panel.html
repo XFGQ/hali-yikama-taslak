@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tepih servis, administracija</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="../yazi/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../yazi.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300616f'/%3E%3Cpath d='M16 4 28 16 16 28 4 16z' fill='%23ffc62e'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%23b4232f'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--cini:#00616f;--koyu:#063c46;--su:#dcf2f0;--safran:#ffc62e;--ink:#0d2529;--soft:#47605f;--cizgi:#b9d3d1;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Onest,sans-serif;font-weight:700;line-height:1.1;margin:0}h1{font-size:25px}h2{font-size:28px}h3{font-size:20px}p{margin:0}small{font-size:14px;color:var(--soft)}
+.w{max-width:1280px;margin:auto;padding-inline:max(3vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:9px 17px;border:0;border-radius:10px;background:var(--safran);font-weight:650;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;transition:transform 140ms var(--out)}.btn:active{transform:scale(.97)}.btn.two{background:transparent;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.btn.kir{background:#fbe3e1;color:#8d1420}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--cizgi);border-radius:10px;background:#fff}input:focus,select:focus,textarea:focus{border-color:var(--cini)}label{display:block;font-weight:500;margin-bottom:4px}
+:focus-visible{outline:3px solid var(--cini);outline-offset:2px}header :focus-visible{outline-color:var(--safran)}
+.not{background:var(--koyu);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+header{background:var(--cini);color:#fff}header .u{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:16px}header h1{margin-right:auto}
+nav{display:flex;gap:3px;overflow-x:auto}nav button{flex:none;padding:12px 16px;border:0;background:transparent;color:#fff;font-weight:500;border-radius:10px 10px 0 0;cursor:pointer;min-height:46px}nav [aria-current]{background:#fff;color:var(--ink);font-weight:650}
+main{padding-block:26px 90px}
+.sayi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--su);border-radius:16px;margin-bottom:22px}.sayi div{padding:16px 20px}.sayi b{display:block;font:700 34px/1.05 Gabarito,sans-serif}.sayi span{font-size:15px;color:var(--soft)}
+.arac{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}.arac input{flex:1 1 220px;width:auto}.arac select{width:auto}
+.kart{border-top:2px solid var(--cizgi);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,.8fr) 172px auto;gap:6px 18px;align-items:center;padding:14px 2px}.kart:last-child{border-bottom:2px solid var(--cizgi)}.kart b{font-weight:650}.kart .od{color:#0b6b3a;font-weight:500}.kart .bo{color:#8d1420;font-weight:500}
+.izg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.izg .t{grid-column:1/-1}
+.sat{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:9px;margin-top:9px;align-items:end}.sat.dort{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto}
+.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.gor{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:16px}.gor figure{margin:0}.gor img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;margin-bottom:7px}
+dialog{border:0;border-radius:20px;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}dialog[open]{animation:ac 220ms var(--out)}dialog::backdrop{background:#02323a99}@keyframes ac{from{opacity:0;transform:scale(.97) translateY(8px)}}dialog form{padding:22px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+#bil{position:fixed;inset:auto 16px 22px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:12px;padding:13px 18px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 200ms ease,transform 240ms var(--out);z-index:9}#bil.on{opacity:1;transform:none}
+@media(max-width:900px){.kart{grid-template-columns:minmax(0,1fr) auto}.kart>:nth-child(2){grid-column:1/-1}.kart>:nth-child(3){grid-column:1/-1}.sayi{grid-template-columns:repeat(2,minmax(0,1fr))}.iki{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.izg{grid-template-columns:minmax(0,1fr)}.sat.dort{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sat.dort>:first-child{grid-column:1/-1}.sayi div{padding:12px 14px}.sayi b{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*,*::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="not">Primjer panela: nema lozinke i podaci ostaju samo u ovom pregledniku. Na pravoj stranici ulazi se korisničkim imenom i lozinkom.</p>
+<header><div class="w"><div class="u"><h1 id="ad"></h1><a class="btn two" href="index.html">Pogledaj stranicu</a><button class="btn" id="yeni">Dodaj narudžbu</button></div>
+<nav aria-label="Dijelovi panela" id="nav"><button data-s="sip">Narudžbe</button><button data-s="mus">Kupci</button><button data-s="fiy">Cijene</button><button data-s="yaz">Tekstovi</button><button data-s="gor">Slike</button></nav></div></header>
+<main class="w">
+<section id="s-sip"><div class="sayi" id="sayi"></div><div class="arac"><input id="ara" type="search" aria-label="Traži" placeholder="Traži ime, telefon ili kod"><select id="sdur" aria-label="Po statusu"></select></div><div id="liste"></div></section>
+<section id="s-mus" hidden><h2 style="margin-bottom:16px">Kupci</h2><div id="mus"></div></section>
+<section id="s-fiy" hidden><form id="ff" class="iki"><div><h2>Cijene po kvadratu</h2><div id="turl"></div><button type="button" class="btn two" style="margin-top:14px" data-ekle="tur">Dodaj vrstu</button></div><div><h2>Dodatne usluge</h2><div id="ekl"></div><button type="button" class="btn two" style="margin-top:14px" data-ekle="ek">Dodaj uslugu</button><div style="margin-top:26px"><label for="enaz">Najmanji iznos narudžbe (KM)</label><input id="enaz" type="number" min="0" step="any" inputmode="numeric"></div><div class="row"><button class="btn">Sačuvaj cijene</button></div><p style="margin-top:10px"><small>Čim sačuvate, kalkulator, cjenovnik i asistent na stranici koriste nove cijene.</small></p></div></form></section>
+<section id="s-yaz" hidden><form id="yf"><h2 style="margin-bottom:18px">Tekstovi na stranici</h2><div class="izg" id="yal"></div><div class="row"><button class="btn">Sačuvaj tekstove</button></div></form></section>
+<section id="s-gor" hidden><div class="iki"><div><h2>Logo</h2><p style="margin:8px 0 12px"><small>Odaberite kvadratnu sliku. Ako je nema, na stranici se vidi uzorak tepiha.</small></p><div id="logo"></div><label for="lg">Odaberi logo</label><input id="lg" type="file" accept="image/*"></div><div><h2>Fotografije tepiha</h2><p style="margin:8px 0 12px"><small>Vaše fotografije zamjenjuju primjere uzoraka na stranici. Najviše 6 fotografija.</small></p><label for="ft">Odaberi fotografije</label><input id="ft" type="file" accept="image/*" multiple></div></div><div class="gor" id="foto"></div></section>
+<div style="margin-top:46px"><button class="btn kir" id="sifir">Vrati početne podatke</button></div>
+</main>
+<dialog id="d" aria-labelledby="dt"><form id="sf" method="dialog"></form></dialog>
+<div id="bil" role="status"></div>
+<script src="ortak.js"></script>
+<script>{
+const $=i=>document.getElementById(i),{esc,tl,m2,say,tarih,hesap,gun,DURUM}=HY;
+let bz;const bil=t=>{$('bil').textContent=t;$('bil').classList.add('on');clearTimeout(bz);bz=setTimeout(()=>$('bil').classList.remove('on'),3600)};
+const kay=t=>{const k=HY.yaz();bil(k?t:'Nema više mjesta. Dodajte manje fotografija ili manje slike.');hepsi();return k};
+let bol='sip';const git=s=>{bol=s;for(const b of $('nav').children)b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');for(const x of document.querySelectorAll('main>section'))x.hidden=x.id!=='s-'+s;$('yeni').hidden=!['sip','mus'].includes(s)};
+$('nav').onclick=e=>e.target.dataset.s&&git(e.target.dataset.s);
+const ozet=s=>s.hali.map(h=>`${h.t} ${say(h.en/100)} x ${say(h.boy/100)}`).join(', ');
+$('sdur').innerHTML='<option value="acik">Otvorene narudžbe</option><option value="">Sve</option>'+DURUM.map(d=>`<option>${d}</option>`).join('');
+function siparis(){const S=HY.oku().siparis,ac=S.filter(s=>s.durum!==DURUM[4]),t=gun(0);
+ $('sayi').innerHTML=[[S.filter(s=>s.durum===DURUM[0]&&s.alim<=t).length,'Danas preuzeti'],[say(S.filter(s=>[DURUM[1],DURUM[2]].includes(s.durum)).flatMap(s=>s.hali).reduce((a,h)=>a+m2(h),0))+' m²','Tepisi kod nas'],[S.filter(s=>s.durum===DURUM[3]).length,'U dostavi'],[tl(ac.concat(S.filter(s=>s.durum===DURUM[4])).filter(s=>!s.odendi).reduce((a,s)=>a+s.tutar,0)),'Za naplatu']].map(([b,x])=>`<div><b>${b}</b><span>${x}</span></div>`).join('');
+ const q=HY.duz($('ara').value.trim()),f=$('sdur').value,a=S.filter(s=>(f==='acik'?s.durum!==DURUM[4]:!f||s.durum===f)&&(!q||HY.duz([s.ad,s.tel,s.kod,s.ilce].join(' ')).includes(q)));
+ $('liste').innerHTML=a.map(s=>`<article class="kart" data-k="${esc(s.kod)}"><div><b>${esc(s.ad)}</b><br><small>${esc(s.kod)}, ${esc(s.tel)}</small></div><div>${esc(ozet(s))}<br><small>${esc(s.ilce)}. ${s.durum===DURUM[0]?'Preuzimanje':'Dostava'}: ${esc(tarih(s.durum===DURUM[0]?s.alim:s.teslim))}</small></div><div><b>${tl(s.tutar)}</b><br><span class="${s.odendi?'od':'bo'}">${s.odendi?'Plaćeno':'Nije plaćeno'}</span></div><select aria-label="${esc(s.kod)}, status">${DURUM.map(d=>`<option${d===s.durum?' selected':''}>${d}</option>`).join('')}</select><button class="btn two" data-duz>Uredi</button></article>`).join('')||'<p style="padding:26px 0">Nema narudžbi u ovom prikazu.</p>'}
+$('ara').oninput=$('sdur').onchange=siparis;
+$('liste').onchange=e=>{const s=bulk(e);s.durum=e.target.value;kay(`${s.ad}: ${s.durum}`)};
+const bulk=e=>HY.oku().siparis.find(s=>s.kod===e.target.closest('[data-k]').dataset.k);
+$('liste').onclick=e=>{if('duz'in e.target.dataset)form(bulk(e))};
+const nar=n=>n%10===1&&n%100!==11?'narudžba':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'narudžbe':'narudžbi';
+function musteri(){const m={};for(const s of HY.oku().siparis){const x=m[s.tel]??={ad:s.ad,tel:s.tel,ilce:s.ilce,n:0,t:0,b:0,son:''};x.n++;x.t+=s.tutar;if(!s.odendi)x.b+=s.tutar;if(s.alim>x.son)x.son=s.alim}
+ $('mus').innerHTML=Object.values(m).sort((a,b)=>b.son.localeCompare(a.son)).map(x=>`<article class="kart" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto"><div><b>${esc(x.ad)}</b><br><small>${esc(x.tel)}, ${esc(x.ilce)}</small></div><div>${x.n} ${nar(x.n)}, ${tl(x.t)}<br><small>Zadnje preuzimanje: ${esc(tarih(x.son))}</small></div><div class="${x.b?'bo':'od'}">${x.b?'Duguje '+tl(x.b):'Nema duga'}</div><button class="btn two" data-t="${esc(x.tel)}">Narudžbe</button></article>`).join('')}
+$('mus').onclick=e=>{if(e.target.dataset.t){$('ara').value=e.target.dataset.t;$('sdur').value='';siparis();git('sip')}};
+let H=[],kim=null;
+const hs=()=>H.map((h,i)=>`<div class="sat dort" data-i="${i}"><div><label for="ht${i}">Vrsta tepiha</label><select id="ht${i}" data-f="t">${[...new Set([...HY.oku().ayar.tur.map(t=>t.ad),h.t])].map(t=>`<option${t===h.t?' selected':''}>${esc(t)}</option>`).join('')}</select></div><div><label for="he${i}">Širina (cm)</label><input id="he${i}" type="number" min="20" max="900" data-f="en" value="${h.en}"></div><div><label for="hb${i}">Dužina (cm)</label><input id="hb${i}" type="number" min="20" max="1500" data-f="boy" value="${h.boy}"></div><button type="button" class="btn kir" data-hs="${i}"${H.length<2?' disabled style="opacity:.4"':''}>Obriši</button></div>`).join('');
+const heSap=()=>{$('dtut').value=(hesap(H,[...document.querySelectorAll('#dek :checked')].map(x=>x.value)))};
+function form(s){kim=s||null;const x=s||{ad:'',tel:'',ilce:HY.oku().ayar.ilce[0],adres:'',hali:[{t:HY.oku().ayar.tur[0].ad,en:200,boy:300}],ek:[],alim:gun(1),teslim:gun(5),not:'',odendi:false,durum:DURUM[0]};H=x.hali.map(h=>({...h}));
+ const g=(i,l,v,t='text')=>`<div><label for="${i}">${l}</label><input id="${i}" type="${t}"${t==='number'?' step="any"':''} value="${esc(v)}"${i==='dad'?' required':''}></div>`;
+ $('sf').innerHTML=`<h2 id="dt" style="margin-bottom:16px">${s?'Narudžba '+esc(s.kod):'Nova narudžba'}</h2><div class="izg">${g('dad','Ime kupca',x.ad)}${g('dtel','Telefon',x.tel,'tel')}<div><label for="dil">Općina</label><select id="dil">${[...new Set([...HY.oku().ayar.ilce,x.ilce])].filter(Boolean).map(i=>`<option${i===x.ilce?' selected':''}>${esc(i)}</option>`).join('')}</select></div>${g('dadr','Adresa',x.adres)}<div class="t"><div id="dh">${hs()}</div><button type="button" class="btn two" id="dhe" style="margin-top:10px">Dodaj tepih</button></div><div class="t" id="dek">${HY.oku().ayar.ek.map(e=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;font-weight:400"><input type="checkbox" style="width:20px;min-height:20px" value="${esc(e.ad)}"${(x.ek||[]).includes(e.ad)?' checked':''}>${esc(e.ad)}, ${tl(e.f)}</label>`).join('')}</div>${g('dal','Dan preuzimanja',x.alim,'date')}${g('dte','Dan dostave',x.teslim,'date')}${g('dtut','Iznos (KM)',x.tutar??'','number')}<div><label for="ddu">Status</label><select id="ddu">${DURUM.map(d=>`<option${d===x.durum?' selected':''}>${d}</option>`).join('')}</select></div><div class="t"><label for="dno">Napomena</label><textarea id="dno" rows="2">${esc(x.not)}</textarea></div><label class="t" style="display:flex;gap:10px;align-items:center;min-height:44px"><input id="dod" type="checkbox" style="width:22px;min-height:22px"${x.odendi?' checked':''}>Plaćeno</label></div><div class="row"><button class="btn" value="ok">Sačuvaj</button>${s?'<button type="button" class="btn two" id="dms">Kopiraj poruku da je gotovo</button><button type="button" class="btn kir" id="dsi">Obriši</button>':''}<button type="button" class="btn two" id="dva">Odustani</button></div>`;
+ if(!s)heSap();$('d').showModal()}
+$('sf').addEventListener('input',e=>{const i=e.target.closest('[data-i]')?.dataset.i;if(i!==undefined){const f=e.target.dataset.f;H[i][f]=f==='t'?e.target.value:+e.target.value||0;heSap()}else if(e.target.closest('#dek'))heSap()});
+$('sf').addEventListener('click',async e=>{const b=e.target;if(b.id==='dhe'){H.push({t:HY.oku().ayar.tur[0].ad,en:160,boy:230});$('dh').innerHTML=hs();heSap()}else if(b.dataset.hs){H.splice(+b.dataset.hs,1);$('dh').innerHTML=hs();heSap()}else if(b.id==='dva')$('d').close();
+ else if(b.id==='dsi'){if(!b.dataset.e){b.dataset.e=1;b.textContent='Pritisni ponovo za brisanje';return}const S=HY.oku().siparis;S.splice(S.indexOf(kim),1);$('d').close();kay('Narudžba je obrisana')}
+ else if(b.id==='dms'){const t=`Dobar dan ${kim.ad}, vaša narudžba ${kim.kod} (${kim.hali.length} kom) je oprana i spremna za dostavu. Iznos: ${tl(kim.tutar)}. Dostava: ${tarih(kim.teslim)}. ${HY.oku().ayar.ad}`;try{await navigator.clipboard.writeText(t);b.textContent='Kopirano'}catch{b.textContent='Kopiranje nije uspjelo'}}});
+$('sf').onsubmit=e=>{e.preventDefault();const x={ad:$('dad').value.trim(),tel:$('dtel').value.trim(),ilce:$('dil').value,adres:$('dadr').value,hali:H,ek:[...document.querySelectorAll('#dek :checked')].map(c=>c.value),alim:$('dal').value,teslim:$('dte').value,tutar:+$('dtut').value||0,durum:$('ddu').value,not:$('dno').value,odendi:$('dod').checked};if(kim)Object.assign(kim,x);else HY.ekle(x);$('d').close();kay('Narudžba je sačuvana')};
+$('yeni').onclick=()=>form();
+let TF=[],EF=[];const sf=(a,k)=>a.map((t,i)=>`<div class="sat" data-l="${k}" data-i="${i}"><div><label for="${k}a${i}">Naziv</label><input id="${k}a${i}" value="${esc(t.ad)}" data-f="ad"></div><div><label for="${k}f${i}">Cijena (KM)</label><input id="${k}f${i}" type="number" min="0" step="any" value="${t.f}" data-f="f"></div><button type="button" class="btn kir" data-sil>Obriši</button></div>`).join('');
+const fc=()=>{$('turl').innerHTML=sf(TF,'tur');$('ekl').innerHTML=sf(EF,'ek')};
+$('ff').oninput=e=>{const r=e.target.closest('[data-l]');if(r)(r.dataset.l==='tur'?TF:EF)[r.dataset.i][e.target.dataset.f]=e.target.dataset.f==='f'?+e.target.value||0:e.target.value};
+$('ff').onclick=e=>{const b=e.target;if(b.dataset.ekle){b.dataset.ekle==='tur'?TF.push({ad:'Nova vrsta',f:4,p:TF.length%6}):EF.push({ad:'Nova usluga',f:10});fc()}if('sil'in b.dataset){const r=b.closest('[data-l]'),a=r.dataset.l==='tur'?TF:EF;if(a===TF&&a.length<2)return bil('Mora ostati barem jedna vrsta tepiha.');a.splice(+r.dataset.i,1);fc()}};
+$('ff').onsubmit=e=>{e.preventDefault();const A=HY.oku().ayar;A.tur=TF.filter(t=>t.ad.trim());A.ek=EF.filter(t=>t.ad.trim());A.enaz=+$('enaz').value||0;kay('Cijene su sačuvane')};
+const YZ=[['ad','Naziv firme'],['tel','Telefon'],['slogan','Glavni naslov',1],['alt','Tekst ispod naslova',1],['wp','WhatsApp i Viber'],['mail','E-mail'],['adres','Adresa'],['saat','Radno vrijeme'],['sure','Rok dostave'],['ilce','Općine, odvojene zarezom']];
+const yc=()=>{const A=HY.oku().ayar;$('yal').innerHTML=YZ.map(([k,l,t])=>`<div${t?' class="t"':''}><label for="y-${k}">${l}</label><input id="y-${k}" value="${esc(k==='ilce'?A.ilce.join(', '):A[k])}"></div>`).join('')};
+$('yf').onsubmit=e=>{e.preventDefault();const A=HY.oku().ayar;for(const[k]of YZ){const v=$('y-'+k).value.trim();if(k==='ilce'){const i=v.split(',').map(x=>x.trim()).filter(Boolean);if(i.length)A.ilce=i}else A[k]=v}kay('Tekstovi su sačuvani i vide se na stranici')};
+const kucult=(f,en)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const o=Math.min(1,en/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*o;c.height=i.height*o;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=URL.createObjectURL(f)});
+const gc=()=>{const A=HY.oku().ayar;$('logo').innerHTML=A.logo?`<img src="${esc(A.logo)}" alt="Logo" style="width:96px;height:96px;object-fit:cover;border-radius:12px;display:block"><button class="btn kir" id="lsil" style="margin:10px 0 14px">Ukloni logo</button>`:'';$('foto').innerHTML=A.foto.map((f,i)=>`<figure data-i="${i}"><img src="${esc(f.src)}" alt=""><label for="fa${i}">Opis</label><input id="fa${i}" value="${esc(f.ad)}"><button class="btn kir" style="margin-top:8px" data-sil>Obriši</button></figure>`).join('')};
+$('lg').onchange=async e=>{try{HY.oku().ayar.logo=await kucult(e.target.files[0],256);kay('Logo je sačuvan')}catch{bil('Fajl se ne može otvoriti. Odaberite JPG ili PNG.')}e.target.value=''};
+$('ft').onchange=async e=>{const A=HY.oku().ayar;for(const f of[...e.target.files].slice(0,6-A.foto.length)){try{A.foto.push({src:await kucult(f,1000),ad:''});if(!HY.yaz()){A.foto.pop();HY.yaz();bil('Nema više mjesta. Dodajte manje fotografija.');break}}catch{bil('Fajl se ne može otvoriti. Odaberite JPG ili PNG.')}}e.target.value='';hepsi()};
+$('logo').onclick=e=>{if(e.target.id==='lsil'){HY.oku().ayar.logo='';kay('Logo je uklonjen')}};
+$('foto').onclick=e=>{if('sil'in e.target.dataset){HY.oku().ayar.foto.splice(+e.target.closest('[data-i]').dataset.i,1);kay('Fotografija je obrisana')}};$('foto').onchange=e=>{HY.oku().ayar.foto[e.target.closest('[data-i]').dataset.i].ad=e.target.value;kay('Opis je sačuvan')};
+$('sifir').onclick=e=>{const b=e.target;if(!b.dataset.e){b.dataset.e=1;b.textContent='Sve će se obrisati, pritisni ponovo';setTimeout(()=>{delete b.dataset.e;b.textContent='Vrati početne podatke'},4000);return}HY.sifirla();delete b.dataset.e;b.textContent='Vrati početne podatke';hepsi();bil('Početni podaci su vraćeni')};
+function hepsi(){const A=HY.oku().ayar;$('ad').textContent=A.ad;siparis();musteri();TF=A.tur.map(t=>({...t}));EF=A.ek.map(t=>({...t}));$('enaz').value=A.enaz;fc();yc();gc()}
+hepsi();git('sip');addEventListener('veri',hepsi);
+}</script>
+</body>
+</html>
