@@ -4,7 +4,7 @@ const ANAHTAR='primjer-tepih-bs-1';
 const DURUM=['Za preuzimanje','Na pranju','Na sušenju','U dostavi','Isporučeno'];
 const gun=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
 const tohum=()=>({
- ayar:{ad:'Primjer Tepih Servis',slogan:'Tepih preuzmemo na vratima, operemo, osušimo i vratimo.',alt:'Pranje tepiha na Ilidži i u cijelom Sarajevu. Prvo vidite cijenu, pa sami birate dan preuzimanja.',
+ ayar:{ad:'Primjer Tepih Servis',slogan:'Dođemo po tepih i vratimo ga čistog.',alt:'Pranje tepiha na Ilidži i u cijelom Sarajevu. Prvo vidite cijenu, pa sami birate dan preuzimanja.',
   tel:'033 000 000',wp:'061 000 000',mail:'info@primjertepih.example',adres:'Primjerna ulica 1, 71210 Ilidža, Sarajevo',saat:'ponedjeljak - subota, 8:00 - 19:00',
   sure:'3-5 dana',enaz:20,ilce:['Ilidža','Novi Grad','Novo Sarajevo','Centar','Stari Grad','Vogošća'],
   tur:[{ad:'Mašinski tepih',f:4,p:0},{ad:'Čupavi tepih',f:5,p:1},{ad:'Vuneni tepih',f:6,p:2},{ad:'Ručno tkani tepih',f:8,p:3},{ad:'Svileni tepih',f:12,p:4},{ad:'Ćilim',f:5,p:5}],
