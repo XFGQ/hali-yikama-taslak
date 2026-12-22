@@ -10,3 +10,5 @@ Bir halı yıkama işletmesi için örnek site ve yönetim paneli. İsim, adres,
 Taslakta veriler yalnızca ziyaretçinin tarayıcısında saklanır. Asistan hazır cevaplarla çalışır.
 
 Yazı tipleri: Gabarito ve Onest (SIL Open Font License).
+
+WhatsApp simgesi: simple-icons (CC0).
